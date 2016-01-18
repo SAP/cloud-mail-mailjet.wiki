@@ -34,7 +34,7 @@ private Session mailSession;
 ```
 Don't forget to import `javax.mail.Session` (and other `javax.mail` classes).
 
-Now, for assembling an email message to be sent via SMTP, you may start from the following [example code](https://github.wdf.sap.corp/d049904/hcp_mailjet_demo/blob/master/mailjetmaildemo/src/com/sap/cloud/demo/mail/mailjet/smtp/SmtpMail.java#L33-L49):
+Now, for assembling an email message to be sent via SMTP, you may start from the following [example code](https://github.com/SAP/cloud-mail-mailjet/blob/master/src/com/sap/cloud/demo/mail/mailjet/smtp/SmtpMail.java#L33-L49):
 ```Java
 mimeMessage = new MimeMessage(mailSession);
 try {
@@ -54,7 +54,7 @@ try {
 	LOGGER.error(e.getMessage());
 }
 ```
-After the message has been assembled, it can be sent using the following [snippet](src/com/sap/cloud/demo/mail/mailjet/smtp/SmtpMail.java#L50-L67):
+After the message has been assembled, it can be sent using the following [snippet](https://github.com/SAP/cloud-mail-mailjet/blob/master/src/com/sap/cloud/demo/mail/mailjet/smtp/SmtpMail.java#L50-L67):
 ```Java
 try {
 	transport = mailSession.getTransport();
@@ -75,7 +75,7 @@ try {
 	}
 }
 ```
-Now you may execute the code in the following manner (suppose you are doing it from a [servlet](https://github.wdf.sap.corp/d049904/hcp_mailjet_demo/blob/master/mailjetmaildemo/src/com/sap/cloud/demo/mail/mailjet/MailjetServlet.java#L36)), and make a POST call with parameters `from`, `to`, `subject`, `body`:
+Now you may execute the code in the following manner (suppose you are doing it from a [servlet](https://github.com/SAP/cloud-mail-mailjet/blob/master/mailjetmaildemo/src/com/sap/cloud/demo/mail/mailjet/MailjetServlet.java#L36)), and make a POST call with parameters `from`, `to`, `subject`, `body`:
 ```Java
 String from = request.getParameter("fromaddress");
 String to = request.getParameter("toaddress");
@@ -106,14 +106,14 @@ user=<<your Mailjet API Key>>
 password=<<your Mailjet Secret Key>>
 ```
 Just as in the previous case, simply replace the user and password values and import the destination either via the Cloud Cockpit, either via Eclipse.
-To make use of it, first insert the following lines in your [web.xml](https://github.wdf.sap.corp/d049904/hcp_mailjet_demo/blob/master/mailjetmaildemo/WebContent/WEB-INF/web.xml) file:
+To make use of it, first insert the following lines in your [web.xml](https://github.com/SAP/cloud-mail-mailjet/blob/master/mailjetmaildemo/WebContent/WEB-INF/web.xml) file:
 ```XML
 <resource-ref>
 	<res-ref-name>connectivity/DestinationFactory</res-ref-name>
 	<res-type>com.sap.core.connectivity.api.DestinationFactory</res-type>
 </resource-ref>
 ```
-Then, in your [code](https://github.wdf.sap.corp/d049904/hcp_mailjet_demo/blob/master/mailjetmaildemo/src/com/sap/cloud/demo/mail/mailjet/http/MailjetClient.java#L63-L70), initialize the destination:
+Then, in your [code](https://github.com/SAP/cloud-mail-mailjet/blob/master/mailjetmaildemo/src/com/sap/cloud/demo/mail/mailjet/http/MailjetClient.java#L63-L70), initialize the destination:
 ```JAVA
 Context ctx;
 try {
@@ -128,7 +128,7 @@ For more information about the use of http destinations, please refer to the exa
 
 Next, we're going to make a POST call to the endpoint URL responsible for sending emails as specified on Mailjet's [API reference page](http://dev.mailjet.com/guides/#sending-a-basic-email). This call has some mandatory parameters.
 
-The Java code for making such a call might look like (see files [HttpMail.java](https://github.wdf.sap.corp/d049904/hcp_mailjet_demo/blob/master/mailjetmaildemo/src/com/sap/cloud/demo/mail/mailjet/http/HttpMail.java#L26-L55) and [MailjetClient.java](https://github.wdf.sap.corp/d049904/hcp_mailjet_demo/blob/master/mailjetmaildemo/src/com/sap/cloud/demo/mail/mailjet/http/MailjetClient.java#L86-L106)):
+The Java code for making such a call might look like (see files [HttpMail.java](https://github.com/SAP/cloud-mail-mailjet/blob/master/mailjetmaildemo/src/com/sap/cloud/demo/mail/mailjet/http/HttpMail.java#L26-L55) and [MailjetClient.java](https://github.com/SAP/cloud-mail-mailjet/blob/master/mailjetmaildemo/src/com/sap/cloud/demo/mail/mailjet/http/MailjetClient.java#L86-L106)):
 ```JAVA
 public String send() throws MailException {
 	try {
@@ -209,7 +209,7 @@ To use the Mailjet Java Wrapper on HCP, include the library in your application,
 </dependency>
 ```
 
-You cannot use the [MailjetClient](https://github.com/mailjet/mailjet-apiv3-java/blob/master/src/main/java/com/mailjet/client/MailjetClient.java) provided in the library because in HCP applications, the HTTP client and the user authorization is handled via destinations (as described above). Yet, you may use the other aspects of the library, e.g. methods to assemble the request to be send to Mailjet (see [sample code](https://github.wdf.sap.corp/d049904/hcp_mailjet_demo/blob/master/mailjetmaildemo/src/com/sap/cloud/demo/mail/mailjet/http/HttpMailWithWrapper.java)):
+You cannot use the [MailjetClient](https://github.com/mailjet/mailjet-apiv3-java/blob/master/src/main/java/com/mailjet/client/MailjetClient.java) provided in the library because in HCP applications, the HTTP client and the user authorization is handled via destinations (as described above). Yet, you may use the other aspects of the library, e.g. methods to assemble the request to be send to Mailjet (see [sample code](https://github.com/SAP/cloud-mail-mailjet/blob/master/mailjetmaildemo/src/com/sap/cloud/demo/mail/mailjet/http/HttpMailWithWrapper.java)):
 ```JAVA
 public String send() throws MailException {
 	try {
